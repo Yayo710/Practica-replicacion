@@ -1,0 +1,22 @@
+# Archivos temporales de Office / Word
+~$*.docx
+~$*.doc
+*.tmp
+
+# Credenciales y llaves
+.env
+*.key
+*.pem
+*credentials*
+*secret*
+
+# Logs y respaldos locales
+*.log
+*.bak
+*.sql.gz
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

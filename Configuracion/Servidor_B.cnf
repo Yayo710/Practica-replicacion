@@ -1,0 +1,25 @@
+# ==========================================================
+# Configuración de MariaDB 11.8.6 — Servidor B (Ubuntu WSL)
+# Archivo original: /etc/mysql/mariadb.conf.d/50-server.cnf
+# Rol: Réplica (Maestro-Esclavo) / Maestro 2 (Maestro-Maestro)
+# ==========================================================
+
+[server]
+
+[mariadbd]
+pid-file                 = /run/mysqld/mysqld.pid
+basedir                  = /usr
+bind-address             = 0.0.0.0
+expire_logs_days         = 10
+
+# Parámetros de replicación (Servidor B)
+server_id                = 2
+log_bin                  = mariadb-bin
+relay_log                = relay-bin
+binlog_format            = ROW
+auto_increment_increment = 2
+auto_increment_offset    = 2
+
+[embedded]
+
+[mariadb-11.8]

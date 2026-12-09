@@ -1,0 +1,25 @@
+# ==========================================================
+# Configuración de MariaDB 11.8.6 — Servidor A (Linux nativo)
+# Archivo original: /etc/mysql/mariadb.conf.d/50-server.cnf
+# Rol: Primario (Maestro-Esclavo) / Maestro 1 (Maestro-Maestro)
+# ==========================================================
+
+[server]
+
+[mariadbd]
+pid-file                 = /run/mysqld/mysqld.pid
+basedir                  = /usr
+bind-address             = 0.0.0.0
+expire_logs_days         = 10
+
+# Parámetros de replicación (Servidor A)
+server_id                = 1
+log_bin                  = mysql-bin
+relay_log                = relay-bin
+binlog_format            = ROW
+auto_increment_increment = 2
+auto_increment_offset    = 1
+
+[embedded]
+
+[mariadb-11.8]
